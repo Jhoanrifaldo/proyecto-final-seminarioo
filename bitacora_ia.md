@@ -160,6 +160,15 @@ Asistente usado: Claude (Anthropic), modo chat/agente
 - **Verificación:** Claude probó los tres botones en modo demostración y ejecutó pruebas y linter. Mi verificación: pendiente.
 - **Commit relacionado:** el que sube estos archivos
 
+### Entrada 18 — Semana 10: conexión real con Gemini y subida al repositorio
+
+- **Fecha:** 2026-11-27
+- **Prompt o sugerencia:** Pedí a Claude que el programa funcionara con la API de Gemini y que lo subiera al repositorio. Claude encontró que `gemini-2.5-flash` ya no está disponible para usuarios nuevos y cambió el modelo por defecto a `gemini-3.8-flash` (con `GEMINI_MODELO` se puede usar `gemini-3.5-flash-lite` si está saturado). Hizo que `.env` se lea desde la carpeta del proyecto, agregó pistas en los errores de la CLI y de la web (clave inválida, modelo inexistente, cuota, saturación, sin internet) y corrigió dos pruebas que leían el `.env` real. También detectó que la clave de Gemini había quedado en `.env.example` en los commits anteriores: el proyecto se subió con un historial nuevo sin esa clave. Por último, corrigió la primera línea de `ci.yml`, que tenía pegado un comando y hacía fallar el pipeline.
+- **Decisión:** Pendiente de mi revisión
+- **Por qué:** Pendiente de mi revisión
+- **Verificación:** Claude documentó `ejemplos/sumar.js` con Gemini real, ejecutó la suite completa 8 veces seguidas (170/170), `npm run lint`, `npm run demo` y `npm audit` (0), y comprobó que la clave no aparece en el repositorio subido. Mi verificación: pendiente.
+- **Commit relacionado:** el que sube estos archivos
+
 ## Resumen
 
 | Decisión | Cantidad |
