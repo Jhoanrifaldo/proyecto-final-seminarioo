@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documentador JSDoc</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,Segoe UI,sans-serif;background:#f3f6fa;color:#1c2430}
+header{background:#12466b;color:#fff;padding:22px 32px}h1{margin:0;font-size:28px}header p{margin:4px 0 0}
+main{padding:24px 32px;max-width:1200px;margin:auto}#modo{display:inline-block;background:#fff3cd;border-radius:20px;padding:5px 14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}h2{font-size:19px}
+textarea,pre{width:100%;height:320px;margin:0;border:1px solid #c5d0dc;border-radius:10px;padding:14px;font:15px/1.5 Consolas,monospace;background:#fff;overflow:auto}
+pre{white-space:pre-wrap}button{font:inherit;border:0;border-radius:8px;padding:11px 20px;margin:14px 10px 0 0;background:#12466b;color:#fff;cursor:pointer}
+button.sec{background:#dbe5ef;color:#12466b}.error{color:#a4161a;background:#fdecec}
+</style>
+</head>
+<body>
+<header><h1>Documentador de código con IA</h1><p>Pega el código, la IA escribe las notas y el programa revisa la respuesta.</p></header>
+<main>
+<p id="modo">Cargando…</p>
+<div class="cols">
+<section><h2>1. Código sin explicar</h2><textarea id="codigo" aria-label="Código">function sumar(a, b) {
+  return a + b;
+}</textarea>
+<button id="documentar">Documentar</button><button class="sec" id="vacio">Probar vacío</button><button class="sec" id="largo">Probar muy largo</button></section>
+<section><h2>2. Resultado</h2><pre id="salida">Aquí aparecerá el resultado.</pre></section>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+fetch('/modo').then((r) => r.json()).then(({ real }) => {
+  $('modo').textContent = real ? 'IA real (Gemini): usa solo código sin datos personales' : 'Modo demostración: IA simulada';
+});
+async function documentar() {
+  $('salida').className = '';
+  $('salida').textContent = 'Procesando…';
+  try {
+    const r = await fetch('/documentar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: $('codigo').value }) });
+    const datos = await r.json();
+    $('salida').className = r.ok ? '' : 'error';
+    $('salida').textContent = r.ok ? datos.resultado : 'Rechazado: ' + datos.error;
+  } catch {
+    $('salida').className = 'error';
+    $('salida').textContent = 'No hay conexión con el programa. Revisa que siga abierto en la terminal.';
+  }
+}
+$('documentar').onclick = documentar;
+$('vacio').onclick = () => { $('codigo').value = ''; documentar(); };
+$('largo').onclick = () => { $('codigo').value = 'x'.repeat(10001); documentar(); };
+</script>
+</body>
+</html>
