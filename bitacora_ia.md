@@ -146,38 +146,38 @@ Asistente usado: Claude (Anthropic), modo chat/agente
 
 - **Fecha:** 2026-11-27
 - **Prompt o sugerencia:** Pedí a Claude sacar los entregables de la tarea a partir del enunciado y del repositorio. Generó el borrador del informe, las diapositivas, los documentos de `docs/` y el pipeline, y actualizó el README.
-- **Decisión:** Pendiente de mi revisión
-- **Por qué:** Pendiente de mi revisión
-- **Verificación:** Claude ejecutó en una copia limpia `npm test` (170/170), `npm run lint`, `npm run demo` y `npm audit` (0), y reprodujo el error del umbral y la aceptación de código modificado. Mi verificación: pendiente.
+- **Decisión:** Aceptada
+- **Por qué:** Los borradores seguían el enunciado de la tarea y describían lo que de verdad hace el proyecto: las pruebas, los errores encontrados y las decisiones de las semanas anteriores. No encontré datos inventados ni partes que faltaran.
+- **Verificación:** Claude ejecutó en una copia limpia `npm test` (170/170), `npm run lint`, `npm run demo` y `npm audit` (0), y reprodujo el error del umbral y la aceptación de código modificado. Mi verificación: leí el informe final y las diapositivas antes de entregarlos y comprobé que coincidieran con el proyecto.
 - **Commit relacionado:** el que sube estos archivos
 
 ### Entrada 17 — Semana 10: pantalla de demostración
 
 - **Fecha:** 2026-11-27
 - **Prompt o sugerencia:** Pedí a Claude un proyecto mejor para presentar. Creó `web/` y el comando `npm run web`.
-- **Decisión:** Pendiente de mi revisión
-- **Por qué:** Pendiente de mi revisión
-- **Verificación:** Claude probó los tres botones en modo demostración y ejecutó pruebas y linter. Mi verificación: pendiente.
+- **Decisión:** Aceptada con cambios
+- **Por qué:** La pantalla sirve para mostrar el proyecto sin usar la terminal, pero en la primera versión solo decía «No se pudo obtener respuesta de la IA» y no explicaba la causa. Con los cambios de la entrada 18 ahora usa Gemini real y muestra una pista cuando algo falla (modelo saturado, clave inválida, cuota).
+- **Verificación:** Claude probó los tres botones en modo demostración y ejecutó pruebas y linter. Mi verificación: probé los tres botones; «Probar vacío» y «Probar muy largo» salieron rechazados, como dice la regla, y «Documentar» devolvió el código documentado.
 - **Commit relacionado:** el que sube estos archivos
 
 ### Entrada 18 — Semana 10: conexión real con Gemini y subida al repositorio
 
 - **Fecha:** 2026-11-27
 - **Prompt o sugerencia:** Pedí a Claude que el programa funcionara con la API de Gemini y que lo subiera al repositorio. Claude encontró que `gemini-2.5-flash` ya no está disponible para usuarios nuevos y cambió el modelo por defecto a `gemini-3.8-flash` (con `GEMINI_MODELO` se puede usar `gemini-3.5-flash-lite` si está saturado). Hizo que `.env` se lea desde la carpeta del proyecto, agregó pistas en los errores de la CLI y de la web (clave inválida, modelo inexistente, cuota, saturación, sin internet) y corrigió dos pruebas que leían el `.env` real. También detectó que la clave de Gemini había quedado en `.env.example` en los commits anteriores: el proyecto se subió con un historial nuevo sin esa clave. Por último, corrigió la primera línea de `ci.yml`, que tenía pegado un comando y hacía fallar el pipeline.
-- **Decisión:** Pendiente de mi revisión
-- **Por qué:** Pendiente de mi revisión
-- **Verificación:** Claude documentó `ejemplos/sumar.js` con Gemini real, ejecutó la suite completa 8 veces seguidas (170/170), `npm run lint`, `npm run demo` y `npm audit` (0), y comprobó que la clave no aparece en el repositorio subido. Mi verificación: pendiente.
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Acepté los arreglos del código, pero dos cosas las decidí yo. Como `gemini-3.8-flash` estaba saturado, configuré `gemini-3.5-flash-lite` en mi `.env`, que respondía en menos de un segundo y es más seguro para la presentación. Además, elegí reemplazar todo lo que había en GitHub con un historial nuevo: el repositorio es público y no podía subir commits que tenían mi clave. Aprendí que un archivo de ejemplo como `.env.example` también se sube y que nunca debe tener datos reales.
+- **Verificación:** Claude documentó `ejemplos/sumar.js` con Gemini real, ejecutó la suite completa 8 veces seguidas (170/170), `npm run lint`, `npm run demo` y `npm audit` (0), y comprobó que la clave no aparece en el repositorio subido. Mi verificación: en la página web pegué un código de prueba (`calcularPromedio`, `aprobo` y la clase `Estudiante`) y Gemini lo devolvió documentado con JSDoc sin cambiar mi código.
 - **Commit relacionado:** el que sube estos archivos
 
 ## Resumen
 
 | Decisión | Cantidad |
 |---|---|
-| Aceptadas | 4 |
-| Aceptadas con cambios | 8 |
+| Aceptadas | 5 |
+| Aceptadas con cambios | 10 |
 | Rechazadas | 3 |
 
-(Semana 5: entradas 1–6. Semana 6: entradas 7–11. Semana 7: entradas 12–15.)
+(Semana 5: entradas 1–6. Semana 6: entradas 7–11. Semana 7: entradas 12–15. Semana 10: entradas 16–18.)
 
 ## Errores que atraparon las pruebas
 
